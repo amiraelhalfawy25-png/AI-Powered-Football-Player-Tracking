@@ -1,0 +1,51 @@
+{
+  "Player detection (P/R/F1)": {
+    "precision": 0.653,
+    "recall": 0.087,
+    "f1": 0.154
+  },
+  "Tracking (MOTA / ID switches)": {
+    "mota": 0.031,
+    "id_switches": 67
+  },
+  "Ball detection": {
+    "gt_frames_with_ball": 300,
+    "recall": 0.0,
+    "precision": 0.0,
+    "median_err_px": NaN,
+    "frames_with_pred": 0
+  },
+  "mAP (held-out clip)": {
+    "pretrained (COCO) / AP50": {
+      "player": 0.176,
+      "ball": 0.0,
+      "mAP": 0.088
+    },
+    "pretrained (COCO) / AP50_95": {
+      "player": 0.086,
+      "ball": 0.0,
+      "mAP": 0.043
+    },
+    "fine-tuned / AP50": {
+      "player": 0.438,
+      "ball": 0.0,
+      "mAP": 0.219
+    },
+    "fine-tuned / AP50_95": {
+      "player": 0.147,
+      "ball": 0.0,
+      "mAP": 0.073
+    }
+  },
+  "Team classification": {
+    "per_detection_acc": 0.8318890814558059,
+    "per_track_acc": 1.0,
+    "n_matched": 577,
+    "n_tracks": 5
+  },
+  "Possession vs GT": null,
+  "Referee candidates (heuristic, unevaluated)": [
+    1,
+    181
+  ]
+}

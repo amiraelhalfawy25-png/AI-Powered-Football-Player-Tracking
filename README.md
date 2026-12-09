@@ -1,96 +1,80 @@
-# ⚽ AI-Powered Football Player Tracking
+# AI-Powered Football Player Tracking
 
-<p align="center">
-  <strong>Intelligent Football Video Analytics Using Computer Vision</strong>
-</p>
+**Intelligent Football Video Analytics Using Computer Vision**
 
----
+## Project Overview
+This project explores football video analytics using YOLO and computer vision. Its codebase includes object detection and tracking, team-colour clustering, ball-possession estimation, player movement analytics, visualizations, evaluation utilities, and a Gradio interface.
 
-## 📌 Project Overview
+## Main Capabilities
+- Detect players and the ball using Ultralytics YOLO.
+- Track objects across video frames using supported Ultralytics trackers (ByteTrack / BoT-SORT).
+- Assign teams using jersey-colour features and clustering.
+- Estimate ball possession from player/ball proximity.
+- Generate player statistics, trajectories, heatmaps, and match visualizations.
+- Evaluate detections and tracking against SoccerTrack annotations.
+- Prepare a YOLO-format dataset and fine-tune a YOLO model.
 
-Football matches generate a large amount of visual data that can be used to understand player movements, team performance, and match dynamics.
+> Referee identification in the notebook is a colour-outlier heuristic, not a separately ground-truth-validated detector. Possession estimates are proximity-based and should not be interpreted as definitive event annotations.
 
-This project aims to develop an AI-powered football video analytics system using **YOLO (You Only Look Once)** and computer vision techniques to detect and track players, referees, and the ball in football videos.
-
-The system will transform raw match footage into meaningful visual insights and statistical information.
-
-## 🎯 Project Objectives
-
-- **Object Detection:** Detect players, referees, and the ball in football videos.
-- **Player Tracking:** Maintain consistent player IDs across video frames.
-- **Team Classification:** Distinguish between teams using jersey colors.
-- **Ball Possession:** Estimate possession based on ball detection and player proximity.
-- **Movement Analysis:** Generate player trajectories and movement heatmaps.
-- **Performance Evaluation:** Assess detection, tracking, and analytics accuracy.
-
-## 🛠️ Technologies & Tools
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Ultralytics YOLO | Object detection |
-| OpenCV | Video processing and computer vision |
-| ByteTrack / BoT-SORT | Object tracking |
-| NumPy | Numerical operations |
-| Pandas | Data analysis |
-| Matplotlib | Data visualization |
-
-## 🔍 How It Works
-
-1. **Video Input:** Select football match footage for analysis.
-2. **Object Detection:** Detect players, referees, and the ball in each frame.
-3. **Object Tracking:** Assign and maintain tracking IDs across frames.
-4. **Team Classification:** Identify teams based on jersey colors.
-5. **Analytics:** Estimate ball possession and analyze player movements.
-6. **Visualization:** Generate annotated videos, trajectories, and heatmaps.
-
-## 📊 Expected Deliverables
-
-- Annotated football videos showing detected and tracked objects.
-- Player tracking IDs and team classification results.
-- Ball possession analysis.
-- Player movement trajectories and heatmaps.
-- Evaluation metrics and a project report.
-
-## 📁 Repository Structure
-
+## Repository Structure
 ```text
-AI-Powered-Football-Player-Tracking/
-│
-├── README.md
+.
+├── core/                 # Detection, tracking, analytics, GUI and visualization modules
+├── finetune/             # Dataset preparation and YOLO fine-tuning scripts
+├── data/soccer/          # Small sample (5 images) of the YOLO-format dataset, labels and dataset config
+├── AI_Powered_Football_Player_Tracking.ipynb
+├── final_player_tracking_results.csv
+├── team_tracking_results.csv
+├── metrics_summary.json
 ├── requirements.txt
-│
-├── src/
-│   └── Source code
-│
-├── notebooks/
-│   └── Experiments and analysis
-│
-├── data/
-│   └── Dataset references and samples
-│
-└── outputs/
-    └── Results and visualizations
+└── .gitignore
 ```
 
-## 👥 Team Members
+## Setup
+Python 3.10 or newer is recommended.
 
-| Name | Role |
-|---|---|
-| Amira Fares Mohamed Alhalfawy | Team Leader |
-| Team Member 2 | Esraa Ahmed Tawfik |
-| Team Member 3 | Amira Mohamed Emara|
-| Team Member 4 | Shahd Elsayed Eldeep |
-| Team Member 5 | Ahmed Abdullah Kuzaym |
-| Team Member 6 | Ibrahim Wael Ibrahim |
+```bash
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS / Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+## Run
+Open `AI_Powered_Football_Player_Tracking.ipynb` in Google Colab or Jupyter and follow the notebook sections in order. Provide the required match video and SoccerTrack annotation CSV when prompted by the notebook. Some notebook cells assume a Google Colab environment and access to the SoccerTrack dataset.
+
+To prepare a YOLO-format dataset from a video and its annotation CSV:
+
+```bash
+python finetune/prepare_dataset.py --video path/to/video.mp4 --csv path/to/annotations.csv --out data/soccer --every 15 --prefix match1
+```
+
+To fine-tune YOLO:
+
+```bash
+python finetune/train.py --data data/soccer/dataset.yaml --base yolov8s.pt --epochs 40 --imgsz 1280 --batch 4
+```
+
+The training script writes model checkpoints under `runs/`. Model weights and full match videos are excluded from this repository by `.gitignore`; add them separately only if their size and licensing permit.
+
+## Results Included
+The repository includes example CSV outputs and a JSON metrics summary from the project workspace. Results should be interpreted with the dataset split and evaluation assumptions documented in the notebook/report.
+
+## Team
+- Amira Fares Mohamed Alhalfawy — Team Leader
+- Esraa Ahmed Tawfik
+- Amira Mohamed Emara
+- Shahd Elsayed Eldeep
+- Ahmed Abdullah Kuzaym
+- Ibrahim Wael Ibrahim
+
+## Program
+Developed as part of the Digital Egypt Pioneers Initiative (DEPI).
 
 
-## 🚧 Project Status
+## Dataset note
 
-**Currently in the Planning Stage.**
-
-Implementation, testing, and evaluation will be carried out progressively throughout the project.
-
----
-
-**Developed as part of the Digital Egypt Pioneers Initiative (DEPI).**
+Only 5 sample frames are included to keep the repository small. To generate the full dataset, run `finetune/prepare_dataset.py` (see above) with your own match video and annotation CSV.
