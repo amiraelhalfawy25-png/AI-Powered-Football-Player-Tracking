@@ -1,6 +1,4 @@
-تمام، دي نسخة معدّلة على **الـ `README.md` القديم** اللي بعتيه في الأول، مع الحفاظ على روحه وبنيته الأصلية وتجميل تنسيقه، وإضافة شرح مبسّط لطريقة العمل وأسماء التيم في الآخر:
 
-```markdown
 # AI-Powered Football Player Tracking
 
 **Intelligent Football Video Analytics Using Computer Vision**
@@ -85,4 +83,4 @@ Developed as part of the Digital Egypt Pioneers Initiative (DEPI).
 
 ## Dataset Note
 Only 5 sample frames are included to keep the repository small. To generate the full dataset, run `finetune/prepare_dataset.py` (see above) with your own match video and annotation CSV.
-```
+
