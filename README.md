@@ -1,4 +1,4 @@
-```markdown
+
 # ⚽ AI-Powered Football Player Tracking
 **Intelligent Football Video Analytics Using Computer Vision**
 
@@ -105,7 +105,7 @@ The repository includes example CSV outputs (`final_player_tracking_results.csv`
 - **Ahmed Abdullah Kuzaym**
 - **Ibrahim Wael Ibrahim**
 
----
+
 
 ## 🏛️ Program
 Developed as part of the **Digital Egypt Pioneers Initiative (DEPI)**.
