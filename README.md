@@ -1,43 +1,36 @@
+تمام، دي نسخة معدّلة على **الـ `README.md` القديم** اللي بعتيه في الأول، مع الحفاظ على روحه وبنيته الأصلية وتجميل تنسيقه، وإضافة شرح مبسّط لطريقة العمل وأسماء التيم في الآخر:
+
 ```markdown
-# ⚽ AI-Powered Football Player Tracking
-> **Intelligent Football Video Analytics Using Computer Vision**
+# AI-Powered Football Player Tracking
 
-An end-to-end computer vision pipeline that transforms raw football match footage into structured player and match analytics—covering object detection, multi-object tracking, team classification, movement and spatial insights, benchmark evaluation, and an interactive **Gradio** web application.
+**Intelligent Football Video Analytics Using Computer Vision**
 
----
+## Project Overview
+This project explores football video analytics using YOLO and computer vision. It turns raw football match video into structured analytics—covering object detection and tracking, team-colour clustering, ball-possession estimation, player movement and spatial analytics, visualizations, evaluation against SoccerTrack annotations, model fine-tuning, and a Gradio interface.
 
-## 📌 Project Overview & How It Works
-This project takes football match video and extracts actionable analytics such as player positions, movement speeds and distances, ball possession estimates, spatial control, and match reports.
+## How It Works
+The workflow runs across three main parts:
+- **Ground-Truth Analysis:** Inspects SoccerTrack annotations, draws reference boxes on frames, and calculates baseline movement metrics for comparison.
+- **AI Analytics Pipeline:** Runs YOLO detection and ByteTrack/BoT-SORT tracking, clusters players into teams using jersey colours in Lab space, projects coordinates onto the pitch, computes player/team statistics and tactical metrics, exports CSV/JSON/report outputs, and provides a Gradio interface.
+- **Evaluation, Benchmarking & Fine-Tuning:** Evaluates detection and tracking accuracy (Precision, Recall, F1, mAP, MOTA, ID switches), compares model/tracker setups, and prepares/fine-tunes YOLO models on match data.
 
-The system is organized around three main workflows:
-1. **Ground-Truth Exploration:** Inspecting **SoccerTrack** annotations, rendering reference boxes on frames, and calculating baseline movement metrics for comparison.
-2. **End-to-End Analytics Pipeline:** Running **Ultralytics YOLO** detection and tracking (**ByteTrack** or **BoT-SORT**), grouping players into teams via jersey-colour clustering in **Lab** colour space, projecting coordinates onto the pitch, computing player/team statistics and tactical metrics, exporting reports/CSVs/JSON, and serving results through a **Gradio** interface.
-3. **Evaluation, Benchmarking & Fine-Tuning:** Measuring detection and tracking performance (**Precision, Recall, F1, mAP, MOTA, ID switches**), comparing model/tracker combinations, and preparing/fine-tuning YOLO models on match data.
+## Main Capabilities
+- Detect players and the ball using Ultralytics YOLO (`core/tracking.py`).
+- Track objects across video frames using supported Ultralytics trackers (ByteTrack / BoT-SORT).
+- Assign teams using jersey-colour features and KMeans clustering in Lab space (`core/teams.py`).
+- Estimate ball possession from player/ball proximity and detect pass/turnover runs (`core/analytics.py`).
+- Generate player statistics, trajectories, heatmaps, Voronoi space control, team shape/pressure metrics, and match visualizations (`core/analytics.py`, `core/tactics.py`, `core/viz.py`, `core/viz_plotly.py`, `core/render.py`, `core/report.py`, `core/insights.py`, `core/gui.py`).
+- Evaluate detections and tracking against SoccerTrack annotations and benchmark configurations (`core/evaluation.py`, `core/benchmark.py`).
+- Prepare a YOLO-format dataset and fine-tune a YOLO model (`finetune/prepare_dataset.py`, `finetune/train.py`).
 
----
+> Referee identification in the notebook is a colour-outlier heuristic, not a separately ground-truth-validated detector. Possession estimates are proximity-based and should not be interpreted as definitive event annotations. Wide-view panoramic frames downscaled during inference can also reduce recall on small players and the ball.
 
-## 🚀 Main Capabilities & Technical Modules
-* **Object Detection (`core/tracking.py`):** Detects players and the ball per frame using Ultralytics YOLO (`person` / `player` and `sports ball` / `ball`).
-* **Multi-Object Tracking:** Tracks detected objects across frames using **ByteTrack** or **BoT-SORT** (`model.track` with persistent track IDs).
-* **Team Classification (`core/teams.py`):** Extracts torso/jersey RGB colours (masking out pitch grass in HSV), aggregates per-track median colour to reduce single-frame noise, converts to **Lab** space, and clusters teams with **KMeans** (`k=2`).
-* **Pitch Calibration & Movement Analytics (`core/analytics.py`):** Maps detections using homography onto pitch coordinates (with a safety fallback to pixels if calibration is unreliable), smooths trajectories, computes speed and distance (including sprint thresholds and glitch filtering), estimates possession from player-to-ball proximity, and detects pass/turnover runs.
-* **Tactical & Spatial Analytics (`core/tactics.py`):** Computes Voronoi-based space control, team shape metrics (centroid, width, depth, convex-hull area), and defensive pressure around the ball carrier.
-* **Visualizations, Reports & GUI (`core/viz.py`, `core/viz_plotly.py`, `core/render.py`, `core/report.py`, `core/insights.py`, `core/gui.py`):** Produces annotated videos, static/interactive charts, automated KPI insights, PDF match reports, and an interactive Gradio replay UI.
-* **Evaluation, Benchmarking & Fine-Tuning (`core/evaluation.py`, `core/benchmark.py`, `finetune/prepare_dataset.py`, `finetune/train.py`):** Evaluates predictions against SoccerTrack ground truth, benchmarks models/trackers, samples frames into YOLO format, and fine-tunes YOLO checkpoints.
-
-> **Important Notes & Limitations:**
-> * **Referee Identification:** Referee tagging in the notebook uses a colour-outlier heuristic rather than a dedicated, ground-truth-validated detector, and may also flag goalkeepers or require manual review.
-> * **Possession Estimates:** Possession is estimated using proximity between the ball and nearby players, so it should be treated as an approximation rather than official event annotations.
-> * **Wide-View Resolution & Ball Detection:** On ultra-wide panoramic clips downscaled during inference, small players and the ball (which occupies only a few pixels) can be missed or have lower recall; see the notebook and report for full error analysis and recommended improvements (such as tiled/sliced inference and larger multi-match training sets).
-
----
-
-## 📂 Repository Structure
+## Repository Structure
 ```text
 .
-├── core/                                 # Tracking, team clustering, analytics, tactics, viz, report & GUI modules
-├── finetune/                             # YOLO dataset preparation (prepare_dataset.py) and training (train.py)
-├── data/soccer/                          # Sample subset (5 frames + labels + dataset.yaml) for quick testing
+├── core/                 # Detection, tracking, analytics, tactics, GUI and visualization modules
+├── finetune/             # Dataset preparation and YOLO fine-tuning scripts
+├── data/soccer/          # Small sample (5 images) of the YOLO-format dataset, labels and dataset config
 ├── AI_Powered_Football_Player_Tracking.ipynb
 ├── final_player_tracking_results.csv
 ├── team_tracking_results.csv
@@ -46,74 +39,50 @@ The system is organized around three main workflows:
 └── .gitignore
 ```
 
----
-
-## 🛠️ Setup
-**Python 3.10+** is recommended. Create and activate a virtual environment, then install the required packages:
+## Setup
+Python 3.10 or newer is recommended.
 
 ```bash
 python -m venv .venv
-
-# Windows
+# Windows:
 .venv\Scripts\activate
-
-# macOS / Linux
+# macOS / Linux:
 source .venv/bin/activate
 
 pip install -r requirements.txt
 ```
 
----
+## Run
+Open `AI_Powered_Football_Player_Tracking.ipynb` in Google Colab or Jupyter and follow the notebook sections in order. Provide the required match video and SoccerTrack annotation CSV when prompted by the notebook. Some notebook cells assume a Google Colab environment and access to the SoccerTrack dataset.
 
-## ▶️ Usage
-
-### 1. Run the Notebook
-Open `AI_Powered_Football_Player_Tracking.ipynb` in **Google Colab** (recommended if using GPU/Colab cells) or **Jupyter**, and run the sections in order while providing the match video and SoccerTrack annotation CSV when prompted.
-
-### 2. Prepare a YOLO Dataset
-Convert a match video and annotation CSV into YOLO training format (sampling every `N` frames with a chronological train/val split):
+To prepare a YOLO-format dataset from a video and its annotation CSV:
 
 ```bash
-python finetune/prepare_dataset.py \
-  --video path/to/video.mp4 \
-  --csv path/to/annotations.csv \
-  --out data/soccer \
-  --every 15 \
-  --prefix match1
+python finetune/prepare_dataset.py --video path/to/video.mp4 --csv path/to/annotations.csv --out data/soccer --every 15 --prefix match1
 ```
 
-### 3. Fine-Tune YOLO
-Train/fine-tune a YOLO model on the generated dataset:
+To fine-tune YOLO:
 
 ```bash
-python finetune/train.py \
-  --data data/soccer/dataset.yaml \
-  --base yolov8s.pt \
-  --epochs 40 \
-  --imgsz 1280 \
-  --batch 4
+python finetune/train.py --data data/soccer/dataset.yaml --base yolov8s.pt --epochs 40 --imgsz 1280 --batch 4
 ```
 
-Training checkpoints are saved under `runs/`. Large weights and full match videos are excluded via `.gitignore` unless your repository size limits and licensing allow adding them separately.
+The training script writes model checkpoints under `runs/`. Model weights and full match videos are excluded from this repository by `.gitignore`; add them separately only if their size and licensing permit.
 
----
+## Results Included
+The repository includes example CSV outputs (`final_player_tracking_results.csv`, `team_tracking_results.csv`) and a JSON metrics summary (`metrics_summary.json`) from the project workspace. Results should be interpreted with the dataset split and evaluation assumptions documented in the notebook/report.
 
-## 📊 Included Outputs & Dataset Note
-* **Sample Outputs:** Includes example outputs (`final_player_tracking_results.csv`, `team_tracking_results.csv`, and `metrics_summary.json`) generated during project runs. Always read them alongside the dataset split, frame range, and evaluation assumptions in the notebook and report.
-* **Dataset Sample:** Only **5 sample images** are stored under `data/soccer/` to keep the repository lightweight. Run `finetune/prepare_dataset.py` with your own video and annotation CSV to build a full dataset.
+## Team
+- Amira Fares Mohamed Alhalfawy — Team Leader
+- Esraa Ahmed Tawfik
+- Amira Mohamed Emara
+- Shahd Elsayed Eldeep
+- Ahmed Abdullah Kuzaym
+- Ibrahim Wael Ibrahim
 
----
+## Program
+Developed as part of the Digital Egypt Pioneers Initiative (DEPI).
 
-## 👥 Team
-* **Amira Fares Mohamed Alhalfawy** — *Team Leader*
-* **Esraa Ahmed Tawfik**
-* **Amira Mohamed Emara**
-* **Shahd Elsayed Eldeep**
-* **Ahmed Abdullah Kuzaym**
-* **Ibrahim Wael Ibrahim**
-
----
-
-## 🏛️ Program
-Developed as part of the **Digital Egypt Pioneers Initiative (DEPI)**.
+## Dataset Note
+Only 5 sample frames are included to keep the repository small. To generate the full dataset, run `finetune/prepare_dataset.py` (see above) with your own match video and annotation CSV.
 ```
