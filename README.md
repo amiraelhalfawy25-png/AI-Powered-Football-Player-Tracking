@@ -1,3 +1,4 @@
+```markdown
 # ⚽ AI-Powered Football Player Tracking
 > **Intelligent Football Video Analytics Using Computer Vision**
 
@@ -43,3 +44,76 @@ The system is organized around three main workflows:
 ├── metrics_summary.json
 ├── requirements.txt
 └── .gitignore
+```
+
+---
+
+## 🛠️ Setup
+**Python 3.10+** is recommended. Create and activate a virtual environment, then install the required packages:
+
+```bash
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+---
+
+## ▶️ Usage
+
+### 1. Run the Notebook
+Open `AI_Powered_Football_Player_Tracking.ipynb` in **Google Colab** (recommended if using GPU/Colab cells) or **Jupyter**, and run the sections in order while providing the match video and SoccerTrack annotation CSV when prompted.
+
+### 2. Prepare a YOLO Dataset
+Convert a match video and annotation CSV into YOLO training format (sampling every `N` frames with a chronological train/val split):
+
+```bash
+python finetune/prepare_dataset.py \
+  --video path/to/video.mp4 \
+  --csv path/to/annotations.csv \
+  --out data/soccer \
+  --every 15 \
+  --prefix match1
+```
+
+### 3. Fine-Tune YOLO
+Train/fine-tune a YOLO model on the generated dataset:
+
+```bash
+python finetune/train.py \
+  --data data/soccer/dataset.yaml \
+  --base yolov8s.pt \
+  --epochs 40 \
+  --imgsz 1280 \
+  --batch 4
+```
+
+Training checkpoints are saved under `runs/`. Large weights and full match videos are excluded via `.gitignore` unless your repository size limits and licensing allow adding them separately.
+
+---
+
+## 📊 Included Outputs & Dataset Note
+* **Sample Outputs:** Includes example outputs (`final_player_tracking_results.csv`, `team_tracking_results.csv`, and `metrics_summary.json`) generated during project runs. Always read them alongside the dataset split, frame range, and evaluation assumptions in the notebook and report.
+* **Dataset Sample:** Only **5 sample images** are stored under `data/soccer/` to keep the repository lightweight. Run `finetune/prepare_dataset.py` with your own video and annotation CSV to build a full dataset.
+
+---
+
+## 👥 Team
+* **Amira Fares Mohamed Alhalfawy** — *Team Leader*
+* **Esraa Ahmed Tawfik**
+* **Amira Mohamed Emara**
+* **Shahd Elsayed Eldeep**
+* **Ahmed Abdullah Kuzaym**
+* **Ibrahim Wael Ibrahim**
+
+---
+
+## 🏛️ Program
+Developed as part of the **Digital Egypt Pioneers Initiative (DEPI)**.
+```
