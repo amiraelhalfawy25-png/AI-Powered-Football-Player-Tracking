@@ -1,3 +1,4 @@
+```markdown
 # ⚽ AI-Powered Football Player Tracking
 **Intelligent Football Video Analytics Using Computer Vision**
 
@@ -47,3 +48,65 @@ The workflow runs across three main parts:
 ├── metrics_summary.json
 ├── requirements.txt
 └── .gitignore
+```
+
+---
+
+## 🛠️ Setup
+Python 3.10 or newer is recommended.
+
+```bash
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS / Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+---
+
+## ▶️ Run
+Open `AI_Powered_Football_Player_Tracking.ipynb` in Google Colab or Jupyter and follow the notebook sections in order. Provide the required match video and SoccerTrack annotation CSV when prompted by the notebook.
+
+> [!TIP]
+> Some notebook cells assume a Google Colab environment with GPU and access to the SoccerTrack dataset.
+
+To prepare a YOLO-format dataset from a video and its annotation CSV:
+
+```bash
+python finetune/prepare_dataset.py --video path/to/video.mp4 --csv path/to/annotations.csv --out data/soccer --every 15 --prefix match1
+```
+
+To fine-tune YOLO:
+
+```bash
+python finetune/train.py --data data/soccer/dataset.yaml --base yolov8s.pt --epochs 40 --imgsz 1280 --batch 4
+```
+
+The training script writes model checkpoints under `runs/`. Model weights and full match videos are excluded from this repository by `.gitignore`; add them separately only if their size and licensing permit.
+
+---
+
+## 📊 Results Included
+The repository includes example CSV outputs (`final_player_tracking_results.csv`, `team_tracking_results.csv`) and a JSON metrics summary (`metrics_summary.json`) from the project workspace. Results should be interpreted with the dataset split and evaluation assumptions documented in the notebook/report.
+
+> [!WARNING]
+> Only 5 sample frames are included in `data/soccer/` to keep the repository small. To generate the full dataset, run `finetune/prepare_dataset.py` with your own match video and annotation CSV.
+
+---
+
+## 👥 Team
+- **Amira Fares Mohamed Alhalfawy** — *Team Leader*
+- **Esraa Ahmed Tawfik**
+- **Amira Mohamed Emara**
+- **Shahd Elsayed Eldeep**
+- **Ahmed Abdullah Kuzaym**
+- **Ibrahim Wael Ibrahim**
+
+---
+
+## 🏛️ Program
+Developed as part of the **Digital Egypt Pioneers Initiative (DEPI)**.
+```
